@@ -1,0 +1,16 @@
+gene,exposure,detected,mean_logcpm,n_samples_detected,mean_tbi,mean_ctrl,regional_consistency
+MED1,Mediator of RNA polymerase II transcription subunit 1,TRUE,5.53062009912248,7,5.71487225160902,5.28495056247376,all regions expressed
+MRRF,"Ribosome-recycling factor, mitochondrial",TRUE,4.16298111123295,7,4.07766254404235,4.27673920082042,all regions expressed
+PRSS1,Trypsin-1,TRUE,0,0,0,0,not detected
+PTPRJ,Receptor-type tyrosine-protein phosphatase eta,TRUE,6.31547382087145,7,6.63232043459485,5.89301166924026,all regions expressed
+REXO2,"Oligoribonuclease, mitochondrial",TRUE,3.9638855908887,7,4.16666776289877,3.69350936154194,all regions expressed
+BMP6,Bone morphogenetic protein 6,TRUE,2.88171413382207,7,3.28739632108835,2.34080455080036,all regions expressed
+SLC4A8,Electroneutral sodium bicarbonate exchanger 1,TRUE,6.66302612535656,7,6.52305098962624,6.84965963966365,all regions expressed
+SLC6A16,Orphan sodium- and chloride-dependent neurotransmitter transporter NTT5,TRUE,1.3734471636429,6,1.17648627329495,1.63606168410684,LF all_regions; RF partial; IFP all_regions; Other all_regions
+TFF3,Trefoil factor 3,TRUE,0.00452386512147255,0,0.00791676396257697,0,not detected
+TMEM132C,Transmembrane protein 132C,TRUE,3.96824795259966,7,3.74901132695569,4.26056345345829,all regions expressed
+C22orf15,Uncharacterized protein C22orf15,TRUE,0.0666005269316819,0,0.0656784696207518,0.0678299366795887,not detected
+ZNF18,Zinc finger protein 18,TRUE,3.44657889495416,7,3.39789702365253,3.51148805668967,all regions expressed
+CDON,Cell adhesion molecule-related/down-regulated by oncogenes,TRUE,4.26477045316841,7,3.87902650519003,4.77909571713958,all regions expressed
+MMRN2,EMILIN-3,TRUE,4.06930373680681,7,4.41546655749053,3.60775330922852,all regions expressed
+EPHA2,Ephrin type-A receptor 2,TRUE,2.6921167433017,7,2.96082619406378,2.33383747561893,all regions expressed

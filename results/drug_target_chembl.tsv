@@ -1,0 +1,18 @@
+gene,exposure,target_chembl_id,target_name,n_mechanisms,max_phase,moa_at_max,example_drugs,phase_label
+MED1,Mediator of RNA polymerase II transcription subunit 1,CHEMBL5724624,Mediator of RNA polymerase II transcription subunit 1,0,0,,,Preclinical
+MRRF,"Ribosome-recycling factor, mitochondrial","","",0,0,,,Preclinical
+PRSS1,Trypsin-1,CHEMBL209,Serine protease 1,0,0,,,Preclinical
+PRSS1,Trypsin-1,CHEMBL3638328,Serine protease 1,0,0,,,Preclinical
+PTPRJ,Receptor-type tyrosine-protein phosphatase eta,CHEMBL3692,Receptor-type tyrosine-protein phosphatase eta,0,0,,,Preclinical
+REXO2,"Oligoribonuclease, mitochondrial","","",0,0,,,Preclinical
+BMP6,Bone morphogenetic protein 6,CHEMBL3286078,Bone morphogenetic protein 6,0,0,,,Preclinical
+SLC4A8,Electroneutral sodium bicarbonate exchanger 1,"","",0,0,,,Preclinical
+SLC6A16,Orphan sodium- and chloride-dependent neurotransmitter transporter NTT5,"","",0,0,,,Preclinical
+TFF3,Trefoil factor 3,"","",0,0,,,Preclinical
+TMEM132C,Transmembrane protein 132C,"","",0,0,,,Preclinical
+C22orf15,Uncharacterized protein C22orf15,"","",0,0,,,Preclinical
+ZNF18,Zinc finger protein 18,"","",0,0,,,Preclinical
+CDON,Cell adhesion molecule-related/down-regulated by oncogenes,"","",0,0,,,Preclinical
+MMRN2,EMILIN-3,"","",0,0,,,Preclinical
+EPHA2,Ephrin type-A receptor 2,CHEMBL2068,Ephrin type-A receptor 2,2,4,Ephrin type-A receptor 2 inhibitor,DASATINIB ANHYDROUS; REGORAFENIB,Approved
+EPHA2,Ephrin type-A receptor 2,CHEMBL4105859,Ephrin type-A receptor 2,0,0,,,Preclinical

@@ -1,0 +1,25 @@
+# 凭证与本地环境（严禁提交）
+.Renviron
+.env
+.env.*
+*.key
+*.pem
+credentials*
+
+# R 会话与中间缓存
+.Rhistory
+.RData
+.Rprofile
+*.rds
+
+# 下载的原始数据（体积大且有独立许可，不入库）
+data/*.vcf.gz
+data/*.gz
+data/*.txt.gz
+data/*.csv
+data/*.csv.gz
+data/*.tsv.tmp
+
+# Python
+__pycache__/
+*.pyc
