@@ -94,7 +94,7 @@ r_med <- median(r2)
 f_eq  <- (1 - sqrt(1 - 2 * r_med / s_med)) / 2
 
 # ===========================================================================
-# 3. Detectability boundary: distribution of 95% CI upper bounds (OR)
+# 3. Detectability boundary: null-centred 95% exclusion bounds, exp(1.96*SE_ivw) (OR)
 # ===========================================================================
 # Upper bound under beta=0: exp(1.96 * SE_ivw). We compute the bound per
 # protein FIRST, then summarise -- the median of the bounds (1.092), not
@@ -153,8 +153,8 @@ abline(v = median(s2), col = "#b2182b", lwd = 2, lty = 2)
 legend("topright", legend = paste0("median = ", round(median(s2), 2)),
        col = "#b2182b", lty = 2, bty = "n", cex = 0.9)
 hist(up, breaks = 60, col = "#74c476", border = "white",
-     main = "B  95% CI upper bound",
-     xlab = "95% CI upper bound (OR)", ylab = "Number of proteins",
+     main = "B  Null-centred 95% exclusion bound",
+     xlab = "95% exclusion bound, exp(1.96 x SE) (OR)", ylab = "Number of proteins",
      xlim = c(1, quantile(up, .99)))
 abline(v = median(up), col = "#b2182b", lwd = 2, lty = 2)
 legend("topright", legend = paste0("median = ", round(median(up), 3)),
@@ -189,7 +189,7 @@ cat("NOTE: plugging median MAF (", round(median(maf), 3),
     round(2 * median(maf) * (1 - median(maf)) * s_med, 3),
     " -- an OVER-estimate. Do not report this value.\n", sep = "")
 
-cat("\n=== 95% CI upper bound (OR), per protein then summarised ===\n")
+cat("\n=== Null-centred 95% exclusion bound exp(1.96*SE), per protein then summarised ===\n")
 cat("median:", round(median(up), 4),
     " IQR:", round(quantile(up, .25), 4), "-", round(quantile(up, .75), 4),
     " 95th:", round(quantile(up, .95), 4),
