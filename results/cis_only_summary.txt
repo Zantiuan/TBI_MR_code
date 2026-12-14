@@ -1,0 +1,51 @@
+cis_only_summary
+================
+proteins_raw_cis: 670 
+proteins_analysed: 629 
+cis_snp_rows_harmonised: 1697 
+lead p smallest: 0.0002759 
+lead FDR smallest: 0.1735 
+n_FDR_lt_0.05: 0 
+median_abs_wald_beta: 0.0684 
+median_F: 76.713 
+median_R2: 0.0233 
+proteins_n_cis_gw_ge2: 242 
+multiSNP_n: 224 
+multiSNP_direction_agree: 181 / 224 = 80.8% 
+multiSNP_n_with_egger: 128 
+candidates_in_cis: 3 
+candidates_direction_agree: 3 / 3 
+
+Top 10 smallest p (lead Wald ratio):
+Key: <pval>
+                                                 protein    gene     cis_snp
+                                                  <char>  <char>      <char>
+ 1:                                       Neuropeptide W     NPW  rs35327014
+ 2:                                           Galectin-4  LGALS4   rs7251903
+ 3:                   DnaJ homolog subfamily C member 30 DNAJC30  rs73702564
+ 4:                Stromal membrane-associated protein 1   SMAP1   rs2504756
+ 5:             Pregnancy-specific beta-1-glycoprotein 5    PSG5  rs10414048
+ 6: V-set and immunoglobulin domain-containing protein 2   VSIG2 rs118118597
+ 7:                                     Apolipoprotein M    APOM   rs2736158
+ 8:                        Follistatin-related protein 1   FSTL1   rs1147707
+ 9:                                     Apolipoprotein M    APOM   rs1266078
+10:               Serine protease inhibitor Kazal-type 2  SPINK2  rs11941335
+            pval       FDR        OR    CI_low   CI_high
+           <num>     <num>     <num>     <num>     <num>
+ 1: 0.0002758708 0.1735227 0.7723468 0.6719751 0.8877108
+ 2: 0.0006167835 0.1939784 0.5235835 0.3615188 0.7582998
+ 3: 0.0010364044 0.2172994 1.3804754 1.1385827 1.6737585
+ 4: 0.0063997831 0.7785460 0.6805969 0.5161338 0.8974653
+ 5: 0.0070484712 0.7785460 1.5507228 1.1270430 2.1336729
+ 6: 0.0104502600 0.7785460 0.5265041 0.3222159 0.8603132
+ 7: 0.0110360036 0.7785460 2.3012248 1.2101052 4.3761776
+ 8: 0.0142856215 0.7785460 1.3518407 1.0621482 1.7205445
+ 9: 0.0143082250 0.7785460 2.1095589 1.1608552 3.8335865
+10: 0.0153142552 0.7785460 1.2988829 1.0514099 1.6046042
+
+Candidate cross-check:
+   id_exposure     gene   cis_beta trans_beta direction_agree
+        <char>   <char>      <num>      <num>           <int>
+1:  prot-a-957    EPHA2 -0.8170815 -0.1365984               1
+2:  prot-a-499     CDON  0.3962264  0.1637621               1
+3: prot-a-3000 TMEM132C  0.1862222  0.1015536               1

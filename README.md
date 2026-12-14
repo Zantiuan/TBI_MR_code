@@ -82,12 +82,19 @@ Run from the repository root (`cd TBI_MR_code`), in this order:
    `Rscript scripts/14_information_boundary.R`. Regenerates
    `results/Supplementary_Table_S4_per_protein_F.csv` and `figures/Figure_information.png`,
    and prints every quantity quoted in the Results (F, Σβx², R², MAF, CI-upper-bound
-   distribution, cis coverage, candidate chain). See "Analysis notes" for the cis caveat.
+   distribution, null-centred exclusion-bound distribution, cis coverage, candidate chain).
+   See "Analysis notes" for the cis caveat.
 10. **Figures** —
     `Rscript scripts/03_volcano_regen_300dpi.R` (volcano),
     `Rscript scripts/13_triangulation_figures.R` (triangulation; `13b_figures_only.R` for figures only),
     `Rscript scripts/04_summary_overview_figures.R` then
     `python scripts/stitch_panels.py` (2×2 summary overview, Figure 1)
+10b. **cis-only sensitivity analysis** — `Rscript scripts/15_cis_only_sensitivity.R`.
+    Reuses the retained instrument sets, `data/protein_gene_map.tsv` and the filtered
+    FinnGen outcome (no re-download). Regenerates
+    `results/Supplementary_Table_S5_cis_only.csv` (one lead cis SNP per protein, Wald ratio),
+    `results/cis_only_multisnp_sensitivity.tsv`, `results/cis_only_candidate_crosscheck.tsv`
+    and `results/cis_only_summary.txt`.
 11. **Summary of all results** — `Rscript scripts/summarize_results.R`
 
 All scripts accept a configurable root directory: either run from the repository root,
@@ -100,6 +107,8 @@ or set `TBI_MR_ROOT=/path/to/repo`.
 - `results/Supplementary_Table_S4_per_protein_F.csv` — per-protein F-statistic distributions (Supplementary Table S4)
 - `results/triangulation_finngen.tsv` — cross-cohort triangulation
 - `results/presso_prot_a.tsv` — MR-PRESSO outlier analysis
+- `results/Supplementary_Table_S5_cis_only.csv` — lead cis-SNP Wald ratios (post hoc sensitivity, 629 proteins)
+- `results/cis_only_multisnp_sensitivity.tsv` — multi-SNP cis IVW / MR-Egger (224 proteins)
 - `results/mde_power_analysis.tsv` — theoretical MDE by MAF and instrument count
 - `results/drug_target_chembl.tsv` — ChEMBL drug-target associations
 - `figures/summary_overview_2x2.png` — Figure 1 (2×2 overview)
@@ -110,7 +119,7 @@ or set `TBI_MR_ROOT=/path/to/repo`.
 
 ## Analysis notes
 
-- **Instrument information.** R² is summed per SNP as R² = Σᵢ 2fᵢ(1−fᵢ)βᵢ²; because β² and MAF are strongly negatively correlated (r ≈ −0.94), plugging a single MAF (e.g. the median 0.08) into the formula over-estimates R² (≈0.39 vs. the correct median 0.208). Per-instrument F > 10 follows mechanically from the P < 1×10⁻⁵ selection threshold (minimum F = 19.45) and does not by itself establish adequate information. The reported detectability boundary comes from the empirical distribution of 95% CI upper bounds (median OR 1.092, IQR 1.080–1.105, 95th percentile 1.129, maximum 1.197).
+- **Instrument information.** R² is summed per SNP as R² = Σᵢ 2fᵢ(1−fᵢ)βᵢ²; because β² and MAF are strongly negatively correlated (r ≈ −0.94), plugging a single MAF (e.g. the median 0.08) into the formula over-estimates R² (≈0.39 vs. the correct median 0.208). Per-instrument F > 10 follows mechanically from the P < 1×10⁻⁵ selection threshold (minimum F = 19.45) and does not by itself establish adequate information. The reported detectability boundary is the empirical distribution of null-centred 95% exclusion bounds, exp(1.96 × SE_IVW) (median OR 1.092, IQR 1.080–1.105, 95th percentile 1.129, maximum 1.197), not the standard exp(β + 1.96 × SE) interval.
 - **cis coverage note.** `scripts/14_information_boundary.R` contains the **corrected** post hoc cis audit: 670/3,222 proteins (20.8%) have ≥1 cis instrument at P < 1×10⁻⁵, 529 (16.4%) have ≥1 genome-wide-significant cis instrument (P < 5×10⁻⁸), and 242 (7.5%) have ≥2, within the retained (clumped) sets. An earlier one-off script contained an R scoping bug (`pmap[id==id]`) that reported 63/3,222 (2.0%); that figure was superseded, and the revised manuscript (rev18_V4) now reports the corrected values consistently in Results, Discussion, Limitations, cover letter, and response-to-reviewers. This is a post hoc count within the selected instrument sets, not an estimate across the full prot-a summary statistics.
 - **Colocalization removed.** A clumped, trans-dominant instrument subset does not meet the input requirements of coloc; colocalization was therefore not performed and was removed from the final analysis, results, environment list, and manuscript.
 - Intermediate diagnostic scripts (debug/test/QC one-offs) were intentionally excluded from this release; the pipeline above is the complete reproducible chain.
