@@ -109,9 +109,10 @@ up <- exp(1.96 * ms$se_ivw)
 # which in R resolves `id` to the data.frame column, making the comparison
 # always TRUE and silently using the FIRST gene's locus for every protein.
 # That bug produced 63/3222 (2.0%) cis proteins. The correct per-protein
-# lookup below gives 670/3222 (20.8%) with >=1 cis instrument (P<1e-5).
-# The manuscript text still quotes the buggy 2.0% figure and MUST be updated
-# to match these corrected values before resubmission.
+# lookup below gives 670/3222 (20.8%) with >=1 cis instrument (P<1e-5),
+# 529/3222 (16.4%) with >=1 genome-wide-significant cis instrument (P<5e-8),
+# and 242/3222 (7.5%) with >=2 genome-wide-significant cis instruments.
+# The revised manuscript (rev18_V4) now reports these corrected values.
 # ===========================================================================
 ids <- unlist(lapply(iv, function(d) d$id.exposure[1]))
 cis <- vapply(seq_along(iv), function(i) {
