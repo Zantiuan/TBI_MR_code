@@ -130,7 +130,7 @@ ord <- order(tri$p_finn, na.last = TRUE)
 funnel_list <- funnel_list[ord]
 wrap_plots(funnel_list, ncol = 3, nrow = 5) +
   plot_annotation(
-    title = "MR funnel plots of 15 candidate proteins (prot-a pQTL vs FinnGen severe TBI)",
+    title = "MR funnel plots of 15 candidate proteins (prot-a pQTL vs FinnGen non-concussive TBI)",
     subtitle = "Each point: one instrument SNP (x: effect on exposure; y: effect on outcome). Dashed line: IVW estimate.")
 ggsave(file.path(FIG, "funnel_candidates_prot_a.png"), width = 14, height = 15, dpi = 200)
 ggsave(file.path(FIG, "funnel_candidates_prot_a.pdf"), width = 14, height = 15)

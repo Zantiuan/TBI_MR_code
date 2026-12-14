@@ -1,31 +1,33 @@
-# Code for: Plasma-proteome Mendelian randomisation of severe traumatic brain injury
+# Code for: Beyond Instrument Count — Information Content and Detectability Boundary of a Plasma-Proteome MR Scan in Non-Concussive TBI
 
-Analysis code for the manuscript *"Plasma proteome-wide Mendelian randomisation identifies
-candidate proteins associated with severe traumatic brain injury: triangulation, multi-omics
-validation, and druggability assessment"* (TBI MR study).
+Analysis code for the manuscript *"Beyond Instrument Count: Variance Explained and the Detectability Boundary of a Trans-Regulatory Plasma-Proteome Mendelian Randomization Scan in Non-Concussive Traumatic Brain Injury"*.
 
-All analysis is fully reproducible from public data. This repository contains the complete
-R/Python pipeline, the key numerical results, and the manuscript figures.
+**Core finding.** No plasma protein reached proteome-wide FDR significance for non-concussive TBI. The study's contribution is methodological: it quantifies how much information trans-pQTL instrument sets actually carry (Σβx², R²) and derives the *detectability boundary* of a negative scan — the range of effect sizes the data can exclude at α = 0.05 — as a template for reporting negative proteome-wide MR studies. TBI serves as the applied test case.
+
+All analysis is reproducible from public data. This repository contains the complete R/Python pipeline, the key numerical results, and the manuscript figures.
 
 ## Repository layout
 
 ```
 TBI_MR_code/
-├── README.md                  # this file
-├── scripts/                   # analysis pipeline (run in order, see workflow below)
-├── results/                   # key numerical outputs (TSV)
-├── figures/                   # manuscript figures (PNG / vector PDF)
-├── data/                      # drop downloaded raw data here (NOT included; see data/README.md)
+├── README.md                       # this file
+├── scripts/                         # analysis pipeline (run in order, see workflow)
+├── results/                         # key numerical outputs (TSV)
+├── figures/                         # manuscript figures (PNG / vector PDF)
+├── data/                            # reference maps + dropped raw data (see data/README.md)
+│   ├── protein_gene_map.tsv         # protein -> gene / chromosome / position map
+│   └── (downloaded raw data not included)
 └── environment/
-    └── r_packages.txt         # R version and package versions used
+    └── r_packages.txt               # R version and package versions used
 ```
 
 ## Requirements
 
 - **R ≥ 4.3** with the packages listed in `environment/r_packages.txt`
-  (TwoSampleMR 0.6.8, MRPRESSO 1.0, coloc 5.2.3, data.table, ggplot2, patchwork,
-  ComplexHeatmap, clusterProfiler, limma, ieugwasr, jsonlite, etc.)
-- **Python 3** with `Pillow` and `numpy` — only needed to rebuild the 2×2 summary
+  (TwoSampleMR 0.6.8, MRPRESSO 1.0, data.table, ggplot2, patchwork,
+  clusterProfiler, limma, ieugwasr, jsonlite, etc.).
+  Colocalization is **not** part of the final analysis (see "Analysis notes").
+- **Python 3** with `Pillow` and `numpy` — only needed to rebuild the 2×2 overview
   figure (`scripts/stitch_panels.py`).
 - Command-line tools used by the FinnGen outcome builder: `zcat` and `awk`
   (GNU/Git-Bash on Windows).
@@ -36,7 +38,7 @@ TBI_MR_code/
 
 - The OpenGWAS **JWT token** must NOT be placed in the repository. Obtain a free token
   from <https://www.opengwas.io> (sign in → Profile → Tokens) and keep it in a local,
-  git-ignored file (e., `.Renviron` outside the repo or a system environment variable).
+  git-ignored file (e.g. `.Renviron` outside the repo or a system environment variable).
 - `.gitignore` already excludes `.Renviron`, `.env`, `*.RData`, `*.Rhistory`, `*.rds`,
   and downloaded raw data. Do not weaken these rules.
 
@@ -44,12 +46,13 @@ TBI_MR_code/
 
 | Data | Source | Place in `data/` as |
 |---|---|---|
-| Discovery proteome GWAS (prot-a-*) | OpenGWAS | `mr_all_prot_a` inputs via TwoSampleMR / ieugwasr |
+| Discovery proteome GWAS (prot-a-*) | OpenGWAS | pulled via TwoSampleMR / ieugwasr |
 | Cross-platform proteome panel (prot-b-*) | OpenGWAS | same as above |
-| FinnGen severe TBI outcome (finn-b-TRAUMBRAIN_NONCONCUS) | FinnGen full summary statistics / OpenGWAS `/gwasinfo` endpoint | `finn_tbi_outcome.txt.gz` |
+| FinnGen non-concussive TBI outcome (finn-b-TRAUMBRAIN_NONCONCUS) | FinnGen summary statistics / OpenGWAS `/gwasinfo` endpoint | `finn_tbi_outcome.txt.gz` |
 | GAIN TBI 6-month GOSE outcome | Zenodo record 5826420 | `gain_outcome.txt.gz` |
 | Bulk RNA-seq (GSE104687) | GEO | `GSE104687_*` |
 | Single-nucleus RNA-seq (GSE209552) | GEO | `GSE209552_*` |
+| Protein-to-gene map | included | `protein_gene_map.tsv` |
 | LD reference | 1000 Genomes EUR (server-side via OpenGWAS) | handled internally |
 
 Expected raw files are documented in `data/README.md`.
@@ -62,20 +65,24 @@ Run from the repository root (`cd TBI_MR_code`), in this order:
 2. **Build FinnGen outcome** (needs the full FinnGen VCF filtered locally):
    `Rscript scripts/05c_build_finn_outcome.R` (streaming `zcat | awk` filter),
    optionally `Rscript scripts/05d_build_outcome.R`
-3. **Discovery-stage MR (prot-a, n = 3,282 proteins)** —
+3. **Discovery-stage MR (prot-a, 3,222 proteins)** —
    `Rscript scripts/03_mr_discovery.R` (resume with `03_resume_mr.R` if interrupted)
-4. **Candidate selection (tiered strategy)** — `Rscript scripts/03b_select_candidates.R`
-   → 15 exploratory candidate proteins
-5. **Colocalization** — `Rscript scripts/04_coloc.R`
-6. **Triangulation (FinnGen vs GAIN)** —
+4. **Candidate selection (post hoc exploratory list)** — `Rscript scripts/03b_select_candidates.R`
+   → 28 proteins at p < 0.01, ISG15 excluded by MR-Egger intercept, top 15 retained
+5. **Triangulation (FinnGen vs GAIN)** —
    `Rscript scripts/05b_fetch_finngen_tbi.R`, `Rscript scripts/05_triangulation_gain.R`
    (FinnGen-only variant: `05_finngen_triangulation.R`)
-7. **Multi-omics validation** — `Rscript scripts/06_bulk_validation.R`,
+6. **Multi-omics context** — `Rscript scripts/06_bulk_validation.R`,
    `Rscript scripts/07_singlecell_validation.R`
-8. **Enrichment & druggability** — `Rscript scripts/08_enrichment_drug.R`,
+7. **Enrichment & druggability** — `Rscript scripts/08_enrichment_drug.R`,
    `Rscript scripts/11_chembl_druggability.R`, `Rscript scripts/12_sc_expression_context.R`
-9. **Outlier & sensitivity analyses** — `Rscript scripts/10_presso_candidates.R`,
+8. **Sensitivity analyses** — `Rscript scripts/10_presso_candidates.R`,
    `Rscript scripts/09_replication_prot_b.R`
+9. **Information content & detectability boundary** (main methodological contribution) —
+   `Rscript scripts/14_information_boundary.R`. Regenerates
+   `results/Supplementary_Table_S4_per_protein_F.csv` and `figures/Figure_information.png`,
+   and prints every quantity quoted in the Results (F, Σβx², R², MAF, CI-upper-bound
+   distribution, cis coverage, candidate chain). See "Analysis notes" for the cis caveat.
 10. **Figures** —
     `Rscript scripts/03_volcano_regen_300dpi.R` (volcano),
     `Rscript scripts/13_triangulation_figures.R` (triangulation; `13b_figures_only.R` for figures only),
@@ -89,22 +96,26 @@ or set `TBI_MR_ROOT=/path/to/repo`.
 ## Key outputs
 
 - `results/mr_all_prot_a.tsv` — complete discovery-stage MR results (3,222 proteins)
-- `results/candidate_proteins_prot_a.tsv` — the 15 candidate proteins with full sensitivity statistics
-- `results/coloc_prot_a.tsv` — colocalization results
+- `results/candidate_proteins_prot_a.tsv` — the 15 post hoc exploratory candidates with full sensitivity statistics
+- `results/Supplementary_Table_S4_per_protein_F.csv` — per-protein F-statistic distributions (Supplementary Table S4)
 - `results/triangulation_finngen.tsv` — cross-cohort triangulation
 - `results/presso_prot_a.tsv` — MR-PRESSO outlier analysis
+- `results/mde_power_analysis.tsv` — theoretical MDE by MAF and instrument count
 - `results/drug_target_chembl.tsv` — ChEMBL drug-target associations
 - `figures/summary_overview_2x2.png` — Figure 1 (2×2 overview)
+- `figures/Figure_information.png` — Figure 2 (Σβx² and 95% CI upper-bound distributions)
 - `figures/volcano_prot_a_300dpi.png`, `figures/funnel_candidates_prot_a.png`,
-  `figures/forest_triangulation.png` — Figures 1A, 2, 3
+  `figures/forest_triangulation.png` — volcano / funnel / triangulation
+  (funnel and forest are Supplementary Figures S1/S2 in the final manuscript)
 
-## Notes
+## Analysis notes
 
-- Intermediate diagnostic scripts (debug/test/QC one-offs) were intentionally excluded
-  from this release; the pipeline above is the complete reproducible chain.
+- **Instrument information.** R² is summed per SNP as R² = Σᵢ 2fᵢ(1−fᵢ)βᵢ²; because β² and MAF are strongly negatively correlated (r ≈ −0.94), plugging a single MAF (e.g. the median 0.08) into the formula over-estimates R² (≈0.39 vs. the correct median 0.208). Per-instrument F > 10 follows mechanically from the P < 1×10⁻⁵ selection threshold (minimum F = 19.45) and does not by itself establish adequate information. The reported detectability boundary comes from the empirical distribution of 95% CI upper bounds (median OR 1.092, IQR 1.080–1.105, 95th percentile 1.129, maximum 1.197).
+- **cis coverage caveat.** `scripts/14_information_boundary.R` contains the **corrected** post hoc cis audit: 670/3,222 proteins (20.8%) have ≥1 cis instrument at P < 1×10⁻⁵ within the retained (clumped) sets. An earlier one-off script contained an R scoping bug (`pmap[id==id]`) that reported 63/3,222 (2.0%); the manuscript text still quotes that buggy figure and should be updated to the corrected values before resubmission. This is a post hoc count within the selected instrument sets, not an estimate across the full prot-a summary statistics.
+- **Colocalization removed.** A clumped, trans-dominant instrument subset does not meet the input requirements of coloc; colocalization was therefore not performed and was removed from the final analysis, results, environment list, and manuscript.
+- Intermediate diagnostic scripts (debug/test/QC one-offs) were intentionally excluded from this release; the pipeline above is the complete reproducible chain.
 - `.rds` intermediate caches are regenerated by the scripts and are not tracked.
-- Raw GWAS/expression data are **not** redistributed here; download them from the
-  sources listed above (see `data/README.md`).
+- Raw GWAS/expression data are **not** redistributed here; download them from the sources listed above (see `data/README.md`).
 
 ## License
 

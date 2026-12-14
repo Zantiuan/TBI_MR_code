@@ -1,0 +1,10 @@
+metric,value
+total_genes,59385
+genes_mean_logcpm_gt_1,17443
+baseline_proportion,0.293727372232045
+baseline_ci95_low,0.290064041844327
+baseline_ci95_high,0.297390702619764
+candidate_genes_in_matrix,15
+candidate_detected,12
+candidate_proportion,0.8
+median_per_sample_detectability,0.297667761219163

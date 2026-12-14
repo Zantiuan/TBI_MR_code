@@ -24,11 +24,6 @@ cand <- fread(file.path(OUT, "candidate_proteins_prot_a.tsv"))
 cat("候选数:", nrow(cand), " 策略:", cand$tier[1], "\n")
 print(cand[, .(exposure, gene=NA_character_, nsnp, b_ivw, p_ivw, fdr)], nrowmax=20)
 
-cat("\n========== 共定位 ==========\n")
-coloc <- fread(file.path(OUT, "coloc_prot_a.tsv"))
-cat("可共定位蛋白数:", nrow(coloc), "\n")
-if(nrow(coloc)>0) print(coloc[, .(exposure, gene, nsnp_cis, PP.H4)], nrowmax=20)
-
 cat("\n========== 三角验证 ==========\n")
 tri <- fread(file.path(OUT, "triangulation_finngen.tsv"))
 cat("双队列可比蛋白:", nrow(tri), " 方向一致:", sum(tri$same_direction, na.rm=TRUE), "\n")
